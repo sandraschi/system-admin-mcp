@@ -989,5 +989,6 @@ async def api_path_dross() -> dict[str, Any]:
 if __name__ == "__main__":
     import uvicorn
 
+    host = os.getenv("MCP_HOST", "127.0.0.1")
     port = int(os.getenv("WEBAPP_PORT", 10861))
-    uvicorn.run(app, host="0.0.0.0", port=port)  # noqa: S104
+    uvicorn.run(app, host=host, port=port)

@@ -117,8 +117,9 @@ def main() -> None:
             use_reload = False
         else:
             use_reload = not getattr(sys, "frozen", False)
-        logger.info(f"Starting FastAPI web server on port {port} (reload={use_reload})...")
-        uvicorn.run("system_admin_mcp.server:app", host="0.0.0.0", port=port, reload=use_reload)  # noqa: S104
+        host = os.getenv("MCP_HOST", "127.0.0.1")
+        logger.info(f"Starting FastAPI web server on {host}:{port} (reload={use_reload})...")
+        uvicorn.run("system_admin_mcp.server:app", host=host, port=port, reload=use_reload)
     else:
         app = create_app()
         run_server(app, server_name="system-admin-mcp")
