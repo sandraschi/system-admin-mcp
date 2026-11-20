@@ -1,5 +1,10 @@
 # Security — system-admin-mcp
 
+## Reporting a vulnerability
+
+Please report security problems **privately** via GitHub private vulnerability reporting: https://github.com/sandraschi/system-admin-mcp/security/advisories/new (Security tab, then Report a vulnerability). Please do not open public issues for security problems.
+
+
 Safety-critical surface: every mutating ability here can destroy data, break
 logon, or cut the machine off the network. This doc states the threat model,
 what is enforced today, and what full hardening still requires.
